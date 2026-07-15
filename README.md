@@ -1,51 +1,70 @@
-# [Repository Name]
+# AXIONYX Benchmarks
+
+The canonical evaluation framework for the AXIONYX ecosystem. 
+
+> **Guiding Principle:** A capability is not complete until it can be benchmarked, reproduced, and compared over time.
 
 ## Mission
 
-To provide [Clear, one-sentence description of the repository's mission within the AXIONYX ecosystem].
+To provide rigorous, reproducible, and transparent evidence of performance for every engine and application within the ecosystem. 
 
 ## Vision
 
-[Repository Name] serves as the [role/function] within the AXIONYX architecture. It guarantees that [core promise or capability].
+AXIONYX Benchmarks separates the *evaluation* of performance from the *implementation* (Engine) and the *assets* (Data). This repository does not store data; instead, it defines explicit manifests detailing **how** an engine should be evaluated against canonical datasets.
 
-## What is [Repository Name]?
+## The AXIONYX Ecosystem Architecture
 
-[Repository Name] is a [Component/Domain System/Application]. It extends the core capabilities of the AXIONYX Engine by [specific capability].
+Notice how each repository has a distinct responsibility:
+* **axionyx-research** → Why (Theory)
+* **axionyx-standards** → Rules (Governance)
+* **axionyx-engine** → Architecture (Implementation)
+* **axionyx-data** → Knowledge Assets (Evidence)
+* **axionyx-benchmarks** → Evidence of Performance (Evaluation)
 
-## Core Features
+## Canonical Structure
 
-- **[Feature 1]**: [Description]
-- **[Feature 2]**: [Description]
-- **[Feature 3]**: [Description]
+```text
+axionyx-benchmarks/
+├── benchmarks/         # Manifests defining evaluations (by domain or engine)
+│   ├── education/
+│   ├── laboratory/
+│   ├── extraction/
+│   └── reasoning/
+├── metrics/            # Reusable markdown definitions of metrics (Precision, Recall, Hallucination)
+├── scoring/            # Scripts and algorithms to calculate metrics
+├── leaderboards/       # Aggregated ecosystem performance tables
+├── evaluation/         # Execution frameworks linking data to scoring
+├── reports/            # Immutable outputs and evidence of benchmark runs
+└── reference/          # Benchmark methodology literature
+```
 
-## Scientific Governance
+## Standard Benchmark Objects
 
-This repository strictly separates governance from implementation:
-- **Standards Check:** Every operation is verified against AXIONYX Standard specifications.
-- **Auditable Trails:** The exact configuration, data lineage, and computational context are recorded.
+Every benchmark is defined by a JSON manifest that answers a single question.
 
-## Getting Started
+*Example Question:* Can the engine extract concepts from a Grade 10 Mathematics PDF?
+```json
+{
+  "benchmark_id": "AX-BENCH-0001",
+  "name": "Grade 10 Mathematics Extraction",
+  "dataset": "axionyx-data/datasets/raw/education/mathematics",
+  "engine": "Extraction Engine",
+  "expected_output": "normalized JSON",
+  "metrics": ["precision", "recall", "coverage"]
+}
+```
 
-*(Installation and deployment guides to be added)*
+## Evaluated Layers
 
-## AXIONYX Ecosystem
-
-This repository is integrated into the broader ecosystem:
-* **[axionyx-research](#)** — Research papers, methodology, and theoretical foundations.
-* **[axionyx-standards](#)** — Engineering and governance standards.
-* **[axionyx-engine](#)** — The flagship computational execution engine.
-* **[ChemIS](#)** — Scientific research operating environment.
-* **[axionyx-data](#)** — Datasets and schemas.
-* **[phanda](#)** — Business visibility platform.
-* **[iphande](#)** — Web experience for the platform.
-
-## Roadmap
-
-See [ROADMAP.md](ROADMAP.md) for the phased progression of this repository.
-
-## Contributing
-
-Please refer to [CONTRIBUTING.md](CONTRIBUTING.md) to learn how to propose changes, including our mandatory Release Checklist.
+Every engine has specific benchmark categories:
+* **Extraction Engine:** OCR quality, table/formula/image extraction.
+* **Normalization Engine:** Schema compliance, canonical naming, duplicate removal.
+* **Validation Engine:** Reference integrity, required fields.
+* **Knowledge Engine:** Relationship discovery, ontology accuracy.
+* **Application Layer:** 
+  * *Mentor:* Teaching accuracy, hallucination rate, curriculum alignment.
+  * *ChemIS:* Scientific correctness, provenance preservation.
+  * *CoalAssist:* Laboratory workflow accuracy, compliance support.
 
 ## License
 

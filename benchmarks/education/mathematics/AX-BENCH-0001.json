@@ -1,0 +1,12 @@
+{
+  "benchmark_id": "AX-BENCH-0001",
+  "name": "Grade 10 Mathematics Extraction",
+  "dataset": "axionyx-data/datasets/raw/education/mathematics",
+  "engine": "Extraction Engine",
+  "expected_output": "normalized JSON",
+  "metrics": [
+    "precision",
+    "recall",
+    "coverage"
+  ]
+}
